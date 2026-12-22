@@ -30,38 +30,6 @@ The solution uses prefix frequency counts and a hash map to efficiently identify
 4. When the same key appears again, calculate the substring length using the difference between the current and previous prefix indices.
 5. Update the maximum length.
 
-## Python Solution
-
-```python
-class Solution:
-    def longestBalanced(self, s: str) -> int:
-        n = len(s)
-        p = [[0, 0, 0]]
-
-        for c in s:
-            p.append(p[-1][:])
-            p[-1]["abc".index(c)] += 1
-
-        ans = 0
-        m = {}
-
-        for i, (a, b, c) in enumerate(p):
-            for k in [
-                (-1, a - b, a - c),
-                (-2, a - b, c),
-                (-3, b - c, a),
-                (-4, c - a, b),
-                (-5, b, c),
-                (-6, c, a),
-                (-7, a, b),
-            ]:
-                if k not in m:
-                    m[k] = i
-                else:
-                    ans = max(ans, i - m[k])
-
-        return ans
-```
 
 ## Complexity Analysis
 
