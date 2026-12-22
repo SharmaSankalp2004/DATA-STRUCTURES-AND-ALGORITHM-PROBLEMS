@@ -1,0 +1,97 @@
+# Longest Balanced Substring
+
+## Problem Description
+
+Given a string `s` consisting of characters `'a'`, `'b'`, and `'c'`, find the length of the longest substring in which the present characters occur with equal frequencies.
+
+The substring may contain:
+- All three characters (`a`, `b`, `c`) with equal frequencies.
+- Any two characters with equal frequencies.
+- Only one character.
+
+Return the maximum length of such a substring.
+
+## Approach: Prefix Sum + Hash Map
+
+The solution uses prefix frequency counts and a hash map to efficiently identify balanced substrings.
+
+### Algorithm
+
+1. Maintain prefix counts of characters `a`, `b`, and `c`.
+2. For every prefix, calculate seven different keys representing possible balanced conditions:
+   - All three characters have equal frequencies.
+   - Characters `a` and `b` have equal frequencies.
+   - Characters `b` and `c` have equal frequencies.
+   - Characters `a` and `c` have equal frequencies.
+   - Only character `a` is present.
+   - Only character `b` is present.
+   - Only character `c` is present.
+3. Store the first occurrence of each key in a hash map.
+4. When the same key appears again, calculate the substring length using the difference between the current and previous prefix indices.
+5. Update the maximum length.
+
+## Python Solution
+
+```python
+class Solution:
+    def longestBalanced(self, s: str) -> int:
+        n = len(s)
+        p = [[0, 0, 0]]
+
+        for c in s:
+            p.append(p[-1][:])
+            p[-1]["abc".index(c)] += 1
+
+        ans = 0
+        m = {}
+
+        for i, (a, b, c) in enumerate(p):
+            for k in [
+                (-1, a - b, a - c),
+                (-2, a - b, c),
+                (-3, b - c, a),
+                (-4, c - a, b),
+                (-5, b, c),
+                (-6, c, a),
+                (-7, a, b),
+            ]:
+                if k not in m:
+                    m[k] = i
+                else:
+                    ans = max(ans, i - m[k])
+
+        return ans
+```
+
+## Complexity Analysis
+
+Let `n` be the length of the input string.
+
+- **Time Complexity:** O(n)
+  - Prefix frequency calculation takes O(n).
+  - Each prefix processes seven keys, which takes constant time.
+  - Hash map operations take O(1) average time.
+
+- **Space Complexity:** O(n)
+  - Prefix frequency array stores n + 1 entries.
+  - Hash map stores at most O(n) distinct keys.
+
+## Key Concepts
+
+- Prefix Sum
+- Hash Map / Dictionary
+- String Manipulation
+- Frequency Counting
+- Balanced Substrings
+- Optimization Techniques
+
+## Language
+
+Python 3
+
+---
+
+**Author:** Sankalp
+
+*Consistency is the key to mastering Data Structures and Algorithms. One problem at a time!* 
+
